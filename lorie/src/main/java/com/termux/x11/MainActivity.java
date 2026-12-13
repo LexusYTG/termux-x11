@@ -992,6 +992,35 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private int ekbarContentInset = 0;
+    private GamepadView gamepad;
+
+    public void toggleGamepad() {
+        if (gamepad != null) {
+            closeGamepad();
+            return;
+        }
+        if (imeHeight == 0)
+            imeHeight = Math.round(frm.getHeight() * 0.4f);
+
+        LorieView view = getLorieView();
+        gamepad = new GamepadView(this, view);
+        view.keyboardBlocked = true;
+        view.setKeyboardVisible(false);
+        ((ViewGroup) frm.getParent()).addView(gamepad,
+                new FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, imeHeight, Gravity.BOTTOM));
+        setTerminalToolbarViewLayout();
+    }
+
+    private void closeGamepad() {
+        if (gamepad == null)
+            return;
+        gamepad.releaseAll();
+        ((ViewGroup) gamepad.getParent()).removeView(gamepad);
+        gamepad = null;
+        getLorieView().keyboardBlocked = false;
+        getLorieView().setKeyboardVisible(true);
+    }
+
     private int imeHeight = 0;
 
     private void applyContentInsets() {
@@ -1019,11 +1048,16 @@ public class MainActivity extends AppCompatActivity {
     }
 
     public void setImeHeight(int height) {
+        // Con el mando abierto, su espacio queda fijo aunque el teclado se oculte.
+        if (gamepad != null)
+            return;
+
         // Reported on every insets dispatch, but relaying out the bar for it must not become a loop.
         if (imeHeight == height)
             return;
 
         imeHeight = height;
+        if (height == 0 && hasWindowFocus()) getLorieView().postDelayed(() -> getLorieView().setKeyboardVisible(true), 300);
         setTerminalToolbarViewLayout();
     }
 
@@ -1054,8 +1088,10 @@ public class MainActivity extends AppCompatActivity {
         if (redirected)
             return;
 
-        if (newConfig.orientation != orientation)
+        if (newConfig.orientation != orientation) {
+            closeGamepad();
             getLorieView().setKeyboardVisible(false);
+        }
 
         if (newConfig.densityDpi != densityDpi)
             orientationDeniedAt = null;
@@ -1070,6 +1106,9 @@ public class MainActivity extends AppCompatActivity {
     @Override
     public void onWindowFocusChanged(boolean hasFocus) {
         super.onWindowFocusChanged(hasFocus);
+        if (!hasFocus && gamepad != null)
+            gamepad.releaseAll();
+        if (hasFocus) getLorieView().postDelayed(() -> getLorieView().setKeyboardVisible(true), 300);
         KeyInterceptor.recheck();
 
         // The system bars come back when the window loses focus.
@@ -1268,6 +1307,8 @@ public class MainActivity extends AppCompatActivity {
     @Override
     public void onPictureInPictureModeChanged(boolean isInPictureInPictureMode, @NonNull Configuration newConfig) {
         this.isInPictureInPictureMode = isInPictureInPictureMode;
+        if (isInPictureInPictureMode)
+            closeGamepad();
         getLorieView().onPictureInPictureModeChanged(isInPictureInPictureMode);
         final ViewPager pager = getTerminalToolbarViewPager();
         pager.setAlpha(isInPictureInPictureMode ? 0.f : prefs.adjustHeightForEK.get() ? 1.f : ((float) prefs.opacityEKBar.get())/100);
@@ -1284,6 +1325,11 @@ public class MainActivity extends AppCompatActivity {
      * Manually toggle soft keyboard visibility
      */
     public void toggleKeyboardVisibility() {
+        if (gamepad != null) {
+            closeGamepad();
+            return;
+        }
+
         Log.d("MainActivity", "Toggling keyboard visibility");
         LorieView view = getLorieView();
         if (!externalKeyboardConnected || showIMEWhileExternalConnected)
@@ -1312,6 +1358,8 @@ public class MainActivity extends AppCompatActivity {
             setTerminalToolbarView();
             findViewById(R.id.mouse_buttons).setVisibility(prefs.showMouseHelper.get() && "1".equals(prefs.touchMode.get()) && connected ? View.VISIBLE : View.GONE);
             findViewById(R.id.stub).setVisibility(connected?View.INVISIBLE:View.VISIBLE);
+            if (!connected)
+                closeGamepad();
             findViewById(R.id.no_server_signal).setVisibility(View.GONE);
             getLorieView().setVisibility(connected?View.VISIBLE:View.INVISIBLE);
 

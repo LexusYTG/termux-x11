@@ -191,7 +191,9 @@ public class TermuxX11ExtraKeys implements ExtraKeysView.IExtraKeysView {
 
     @SuppressLint("RtlHardcoded")
     public void onLorieExtraKeyButtonClick(View view, String key, boolean ctrlDown, boolean altDown, boolean shiftDown, boolean metaDown, boolean fnDown) {
-        if ("KEYBOARD".equals(key))
+        if ("GAMEPAD".equals(key))
+            mActivity.toggleGamepad();
+        else if ("KEYBOARD".equals(key))
             mActivity.toggleKeyboardVisibility();
         else if ("DRAWER".equals(key) || "PREFERENCES".equals(key))
             mActivity.startActivity(new Intent(mActivity, LoriePreferences.class) {{ setAction(ACTION_START_PREFERENCES_ACTIVITY); }});
@@ -230,6 +232,8 @@ public class TermuxX11ExtraKeys implements ExtraKeysView.IExtraKeysView {
             // Check {@link #getExtraKeysInternalPropertyValueFromValue(String)} and
             // {@link #getExtraKeysStyleInternalPropertyValueFromValue(String)}
             String extrakeys = mActivity.prefs.extra_keys_config.get();
+            if (!extrakeys.contains("GAMEPAD"))
+                extrakeys = extrakeys.replaceFirst("\\]\\s*\\]\\s*$", ",{key:'GAMEPAD',display:'\uD83C\uDFAE'}]]");
             mExtraKeysInfo = new ExtraKeysInfo(extrakeys, "extra-keys-style", ExtraKeysConstants.CONTROL_CHARS_ALIASES);
         } catch (JSONException e) {
             Toast.makeText(mActivity, "Could not load and set the \"extra-keys\" property from the properties file: " + e, Toast.LENGTH_LONG).show();

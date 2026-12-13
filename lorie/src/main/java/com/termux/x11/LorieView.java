@@ -455,12 +455,17 @@ public class LorieView extends FrameLayout implements InputStub {
 
     /** Shows or hides the soft keyboard for this view, the same way focusing an editable field would. */
     public void setKeyboardVisible(boolean visible) {
+        if (visible && keyboardBlocked)
+            return;
         if (visible) {
             requestFocus();
             mIMM.showSoftInput(this, 0);
         } else
             mIMM.hideSoftInputFromWindow(getWindowToken(), 0);
     }
+
+    /** true mientras el mando virtual ocupa el lugar del teclado. */
+    boolean keyboardBlocked;
 
     public void toggleKeyboardVisible() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {

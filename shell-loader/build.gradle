@@ -10,13 +10,15 @@ ext.loaderDir = layout.buildDirectory.dir('loader').get().asFile
 
 android {
     namespace 'com.termux.x11.shell_loader'
-    compileSdk 34
+    compileSdk 37
+    buildToolsVersion "37.0.0"
     ndkVersion termuxX11NdkVersion
     defaultConfig {
         minSdk 24
         externalNativeBuild.cmake.arguments "-DAPPLICATION_ID=$targetApplicationId", "-DKEYSTORE=$keyStore", "-DCOMMIT=$commit", "-DOUTPUT_DIR=$loaderDir", "-DTERMUX_PREFIX=/data/data/$embeddedApplicationId/files/usr"
     }
     externalNativeBuild.cmake.path "src/main/c/CMakeLists.txt"
+    externalNativeBuild.cmake.version "4.1.2"
 }
 androidComponents.beforeVariants(androidComponents.selector().withBuildType('debug')) { it.enable = false }
 

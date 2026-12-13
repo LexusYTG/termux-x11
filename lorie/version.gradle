@@ -8,4 +8,4 @@ ext.termuxX11VersionName = {
 // lorie-app, or a host app integrating it) should read this instead of letting AGP pick its
 // own default, otherwise :lorie's CMake config differs between them and its native code gets
 // compiled twice.
-ext.termuxX11NdkVersion = "29.0.14206865"
+ext.termuxX11NdkVersion = "30.0.16248370"

@@ -1,0 +1,217 @@
+Initialized native services in: /data/data/com.termux/files/home/.gradle/native
+Initialized jansi services in: /data/data/com.termux/files/home/.gradle/native
+The current JVM process isn't compatible with build requirement. The maximum heap size is insufficient.
+
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.9.4/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Starting process 'Gradle build daemon'. Working directory: /data/data/com.termux/files/home/.gradle/daemon/9.9.4 Command: /data/data/com.termux/files/usr/lib/jvm/java-21-openjdk/bin/java --add-opens=java.base/java.lang=ALL-UNNAMED --add-opens=java.base/java.lang.invoke=ALL-UNNAMED --add-opens=java.base/java.util=ALL-UNNAMED --add-opens=java.prefs/java.util.prefs=ALL-UNNAMED --add-exports=jdk.compiler/com.sun.tools.javac.api=ALL-UNNAMED --add-exports=jdk.compiler/com.sun.tools.javac.util=ALL-UNNAMED --add-opens=java.base/java.nio.charset=ALL-UNNAMED --add-opens=java.base/java.net=ALL-UNNAMED --add-opens=java.base/java.util.concurrent=ALL-UNNAMED --add-opens=java.base/java.util.concurrent.atomic=ALL-UNNAMED --add-opens=java.xml/javax.xml.namespace=ALL-UNNAMED --add-opens=java.base/java.time=ALL-UNNAMED -Xmx1536m -Dfile.encoding=UTF-8 -Duser.country -Duser.language=en -Duser.variant -cp /data/data/com.termux/files/usr/opt/gradle/lib/gradle-daemon-main-9.9.4.jar -javaagent:/data/data/com.termux/files/usr/opt/gradle/lib/agents/gradle-instrumentation-agent-9.9.4.jar org.gradle.launcher.daemon.bootstrap.GradleDaemon 9.9.4
+Successfully started process 'Gradle build daemon'
+An attempt to start the daemon took 4.644 secs.
+The client will now receive all logging from the daemon (pid: 24302). The daemon log file: /data/data/com.termux/files/home/.gradle/daemon/9.9.4/daemon-24302.out.log
+Warning: Unable to set daemon's environment variables to match the client because: 
+  There is no native integration with this operating environment.
+  If the daemon was started with a significantly different environment from the client, and your build 
+  relies on environment variables, you may experience unexpected behavior.
+Daemon will be stopped at the end of the build 
+Using 8 worker leases.
+Operational build model parameters: {cachingModelBuilding=false, configurationCache=false, configurationCacheDisabledReason=null, configurationCacheParallelLoad=false, configurationCacheParallelStore=false, configureOnDemand=false, invalidateCoupledProjects=false, isolatedProjects=false, isolatedProjectsDiagnostics=false, isolatedProjectsDangerouslyIgnoreProblems=false, modelAsProjectDependency=false, modelBuilding=false, parallelModelBuilding=false, parallelProjectConfiguration=false, parallelProjectExecution=false, vintage=true}
+Received JVM installation metadata from '/data/data/com.termux/files/usr/lib/jvm/java-21-openjdk': {JAVA_HOME=/data/data/com.termux/files/usr/lib/jvm/java-21-openjdk, JAVA_VERSION=21.0.13.1, JAVA_VENDOR=Termux, RUNTIME_NAME=OpenJDK Runtime Environment, RUNTIME_VERSION=21.0.13.1, VM_NAME=OpenJDK 64-Bit Server VM, VM_VERSION=21.0.13.1, VM_VENDOR=Termux, OS_ARCH=aarch64}
+Watching the file system is configured to be enabled if available
+File system watching is inactive
+Starting Build
+Settings evaluated using settings file '/data/data/com.termux/files/home/LexusYTG/termux-x11/settings.gradle'.
+Projects loaded. Root project using build file '/data/data/com.termux/files/home/LexusYTG/termux-x11/build.gradle'.
+Included projects: [root project 'termux-x11', project ':lorie', project ':lorie-app', project ':shell-loader', project ':shell-loader:stub']
+
+> Configure project :
+Evaluating root project 'termux-x11' using build file '/data/data/com.termux/files/home/LexusYTG/termux-x11/build.gradle'.
+Resource missing. [HTTP GET: https://dl.google.com/dl/android/maven2/org/ow2/asm/asm-tree/9.9/asm-tree-9.9.pom]
+Downloading https://repo.maven.apache.org/maven2/org/ow2/asm/asm-tree/9.9/asm-tree-9.9.pom to /data/data/com.termux/files/home/.gradle/.tmp/gradle_download10503822574720459107bin
+Resource missing. [HTTP GET: https://dl.google.com/dl/android/maven2/org/glassfish/jaxb/txw2/2.3.2/txw2-2.3.2.pom]
+Downloading https://repo.maven.apache.org/maven2/org/glassfish/jaxb/txw2/2.3.2/txw2-2.3.2.pom to /data/data/com.termux/files/home/.gradle/.tmp/gradle_download17281979385694777670bin
+Resource missing. [HTTP GET: https://dl.google.com/dl/android/maven2/jakarta/xml/bind/jakarta.xml.bind-api/2.3.2/jakarta.xml.bind-api-2.3.2.pom]
+Resource missing. [HTTP GET: https://dl.google.com/dl/android/maven2/com/sun/xml/bind/mvn/jaxb-txw-parent/2.3.2/jaxb-txw-parent-2.3.2.pom]
+Resource missing. [HTTP GET: https://dl.google.com/dl/android/maven2/jakarta/activation/jakarta.activation-api/1.2.1/jakarta.activation-api-1.2.1.pom]
+Resource missing. [HTTP GET: https://dl.google.com/dl/android/maven2/org/jvnet/staxex/stax-ex/1.8.1/stax-ex-1.8.1.pom]
+Resource missing. [HTTP GET: https://dl.google.com/dl/android/maven2/com/sun/istack/istack-commons-runtime/3.0.8/istack-commons-runtime-3.0.8.pom]
+Resource missing. [HTTP GET: https://dl.google.com/dl/android/maven2/com/sun/xml/fastinfoset/FastInfoset/1.2.16/FastInfoset-1.2.16.pom]
+Downloading https://repo.maven.apache.org/maven2/jakarta/xml/bind/jakarta.xml.bind-api/2.3.2/jakarta.xml.bind-api-2.3.2.pom to /data/data/com.termux/files/home/.gradle/.tmp/gradle_download2269958724254838809bin
+Resource missing. [HTTP GET: https://dl.google.com/dl/android/maven2/jakarta/xml/bind/jakarta.xml.bind-api-parent/2.3.2/jakarta.xml.bind-api-parent-2.3.2.pom]
+Downloading https://repo.maven.apache.org/maven2/com/sun/xml/bind/mvn/jaxb-txw-parent/2.3.2/jaxb-txw-parent-2.3.2.pom to /data/data/com.termux/files/home/.gradle/.tmp/gradle_download1229094998662829642bin
+Downloading https://repo.maven.apache.org/maven2/jakarta/xml/bind/jakarta.xml.bind-api-parent/2.3.2/jakarta.xml.bind-api-parent-2.3.2.pom to /data/data/com.termux/files/home/.gradle/.tmp/gradle_download15184322370428372610bin
+Downloading https://repo.maven.apache.org/maven2/org/jvnet/staxex/stax-ex/1.8.1/stax-ex-1.8.1.pom to /data/data/com.termux/files/home/.gradle/.tmp/gradle_download10068302211409443708bin
+Downloading https://repo.maven.apache.org/maven2/jakarta/activation/jakarta.activation-api/1.2.1/jakarta.activation-api-1.2.1.pom to /data/data/com.termux/files/home/.gradle/.tmp/gradle_download533739695074025758bin
+Downloading https://repo.maven.apache.org/maven2/com/sun/istack/istack-commons-runtime/3.0.8/istack-commons-runtime-3.0.8.pom to /data/data/com.termux/files/home/.gradle/.tmp/gradle_download17711147013154543741bin
+Downloading https://repo.maven.apache.org/maven2/com/sun/xml/fastinfoset/FastInfoset/1.2.16/FastInfoset-1.2.16.pom to /data/data/com.termux/files/home/.gradle/.tmp/gradle_download15820946679969963769bin
+Resource missing. [HTTP GET: https://dl.google.com/dl/android/maven2/com/sun/activation/all/1.2.1/all-1.2.1.pom]
+Resource missing. [HTTP GET: https://dl.google.com/dl/android/maven2/com/sun/istack/istack-commons/3.0.8/istack-commons-3.0.8.pom]
+Resource missing. [HTTP GET: https://dl.google.com/dl/android/maven2/com/sun/xml/fastinfoset/fastinfoset-project/1.2.16/fastinfoset-project-1.2.16.pom]
+Downloading https://repo.maven.apache.org/maven2/com/sun/activation/all/1.2.1/all-1.2.1.pom to /data/data/com.termux/files/home/.gradle/.tmp/gradle_download15677428414343987788bin
+Downloading https://repo.maven.apache.org/maven2/com/sun/istack/istack-commons/3.0.8/istack-commons-3.0.8.pom to /data/data/com.termux/files/home/.gradle/.tmp/gradle_download16464821775205509170bin
+Downloading https://repo.maven.apache.org/maven2/com/sun/xml/fastinfoset/fastinfoset-project/1.2.16/fastinfoset-project-1.2.16.pom to /data/data/com.termux/files/home/.gradle/.tmp/gradle_download1857764147584745841bin
+Resource missing. [HTTP GET: https://dl.google.com/dl/android/maven2/org/eclipse/ee4j/project/1.0.2/project-1.0.2.pom]
+Downloading https://repo.maven.apache.org/maven2/org/eclipse/ee4j/project/1.0.2/project-1.0.2.pom to /data/data/com.termux/files/home/.gradle/.tmp/gradle_download10586575473610533938bin
+Resource missing. [HTTP GET: https://dl.google.com/dl/android/maven2/com/google/dagger/dagger/2.28.3/dagger-2.28.3.pom]
+Resource missing. [HTTP GET: https://dl.google.com/dl/android/maven2/com/google/errorprone/error_prone_annotations/2.3.1/error_prone_annotations-2.3.1.pom]
+Resource missing. [HTTP GET: https://dl.google.com/dl/android/maven2/com/google/auto/value/auto-value-annotations/1.6.2/auto-value-annotations-1.6.2.pom]
+Resource missing. [HTTP GET: https://dl.google.com/dl/android/maven2/org/bitbucket/b_c/jose4j/0.9.5/jose4j-0.9.5.pom]
+Resource missing. [HTTP GET: https://dl.google.com/dl/android/maven2/org/slf4j/slf4j-api/1.7.30/slf4j-api-1.7.30.pom]
+Downloading https://repo.maven.apache.org/maven2/com/google/errorprone/error_prone_annotations/2.3.1/error_prone_annotations-2.3.1.pom to /data/data/com.termux/files/home/.gradle/.tmp/gradle_download8114287203039611852bin
+Downloading https://repo.maven.apache.org/maven2/org/bitbucket/b_c/jose4j/0.9.5/jose4j-0.9.5.pom to /data/data/com.termux/files/home/.gradle/.tmp/gradle_download10004758885517942797bin
+Downloading https://repo.maven.apache.org/maven2/com/google/auto/value/auto-value-annotations/1.6.2/auto-value-annotations-1.6.2.pom to /data/data/com.termux/files/home/.gradle/.tmp/gradle_download4548420275905071376bin
+Downloading https://repo.maven.apache.org/maven2/org/slf4j/slf4j-api/1.7.30/slf4j-api-1.7.30.pom to /data/data/com.termux/files/home/.gradle/.tmp/gradle_download11826087417356521812bin
+Downloading https://repo.maven.apache.org/maven2/com/google/dagger/dagger/2.28.3/dagger-2.28.3.pom to /data/data/com.termux/files/home/.gradle/.tmp/gradle_download12408075701495320235bin
+Resource missing. [HTTP GET: https://dl.google.com/dl/android/maven2/org/slf4j/slf4j-parent/1.7.30/slf4j-parent-1.7.30.pom]
+Resource missing. [HTTP GET: https://dl.google.com/dl/android/maven2/com/google/errorprone/error_prone_parent/2.3.1/error_prone_parent-2.3.1.pom]
+Resource missing. [HTTP GET: https://dl.google.com/dl/android/maven2/com/google/auto/value/auto-value-parent/1.6.2/auto-value-parent-1.6.2.pom]
+Downloading https://repo.maven.apache.org/maven2/org/slf4j/slf4j-parent/1.7.30/slf4j-parent-1.7.30.pom to /data/data/com.termux/files/home/.gradle/.tmp/gradle_download15985641367156696597bin
+Downloading https://repo.maven.apache.org/maven2/com/google/auto/value/auto-value-parent/1.6.2/auto-value-parent-1.6.2.pom to /data/data/com.termux/files/home/.gradle/.tmp/gradle_download3753699057781778110bin
+Downloading https://repo.maven.apache.org/maven2/com/google/errorprone/error_prone_parent/2.3.1/error_prone_parent-2.3.1.pom to /data/data/com.termux/files/home/.gradle/.tmp/gradle_download7518582512097896779bin
+Resource missing. [HTTP GET: https://dl.google.com/dl/android/maven2/com/google/auto/auto-parent/6/auto-parent-6.pom]
+Downloading https://repo.maven.apache.org/maven2/com/google/auto/auto-parent/6/auto-parent-6.pom to /data/data/com.termux/files/home/.gradle/.tmp/gradle_download7672115553815959438bin
+Resource missing. [HTTP GET: https://dl.google.com/dl/android/maven2/org/jdom/jdom2/2.0.6/jdom2-2.0.6.pom]
+Downloading https://repo.maven.apache.org/maven2/org/jdom/jdom2/2.0.6/jdom2-2.0.6.pom to /data/data/com.termux/files/home/.gradle/.tmp/gradle_download49912731976214796bin
+Resource missing. [HTTP GET: https://dl.google.com/dl/android/maven2/org/jetbrains/kotlin/kotlin-gradle-plugin-idea-proto/2.2.10/kotlin-gradle-plugin-idea-proto-2.2.10.pom]
+Resource missing. [HTTP GET: https://dl.google.com/dl/android/maven2/org/jetbrains/kotlin/kotlin-klib-commonizer-api/2.2.10/kotlin-klib-commonizer-api-2.2.10.pom]
+Resource missing. [HTTP GET: https://dl.google.com/dl/android/maven2/org/jetbrains/kotlin/kotlin-gradle-plugin-idea/2.2.10/kotlin-gradle-plugin-idea-2.2.10.pom]
+Resource missing. [HTTP GET: https://dl.google.com/dl/android/maven2/org/jetbrains/kotlin/kotlin-build-statistics/2.2.10/kotlin-build-statistics-2.2.10.pom]
+Resource missing. [HTTP GET: https://dl.google.com/dl/android/maven2/org/jetbrains/kotlin/kotlin-util-klib-metadata/2.2.10/kotlin-util-klib-metadata-2.2.10.pom]
+Resource missing. [HTTP GET: https://dl.google.com/dl/android/maven2/org/jetbrains/kotlin/abi-tools-api/2.2.10/abi-tools-api-2.2.10.pom]
+Downloading https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-gradle-plugin-idea/2.2.10/kotlin-gradle-plugin-idea-2.2.10.pom to /data/data/com.termux/files/home/.gradle/.tmp/gradle_download9478985959883735024bin
+Downloading https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-build-statistics/2.2.10/kotlin-build-statistics-2.2.10.pom to /data/data/com.termux/files/home/.gradle/.tmp/gradle_download6333645252627877181bin
+Downloading https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-gradle-plugin-idea-proto/2.2.10/kotlin-gradle-plugin-idea-proto-2.2.10.pom to /data/data/com.termux/files/home/.gradle/.tmp/gradle_download3734797789994024674bin
+Downloading https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/abi-tools-api/2.2.10/abi-tools-api-2.2.10.pom to /data/data/com.termux/files/home/.gradle/.tmp/gradle_download13031778920736639969bin
+Downloading https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-klib-commonizer-api/2.2.10/kotlin-klib-commonizer-api-2.2.10.pom to /data/data/com.termux/files/home/.gradle/.tmp/gradle_download8184566287822256209bin
+Downloading https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-util-klib-metadata/2.2.10/kotlin-util-klib-metadata-2.2.10.pom to /data/data/com.termux/files/home/.gradle/.tmp/gradle_download2687096277668449309bin
+Downloading https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-gradle-plugin-idea/2.2.10/kotlin-gradle-plugin-idea-2.2.10.module to /data/data/com.termux/files/home/.gradle/.tmp/gradle_download14641256551630711338bin
+Resource missing. [HTTP GET: https://dl.google.com/dl/android/maven2/org/jetbrains/kotlin/fus-statistics-gradle-plugin/2.2.10/fus-statistics-gradle-plugin-2.2.10.pom]
+Resource missing. [HTTP GET: https://dl.google.com/dl/android/maven2/org/jetbrains/kotlin/kotlin-gradle-plugin-api/2.2.10/kotlin-gradle-plugin-api-2.2.10.pom]
+Resource missing. [HTTP GET: https://dl.google.com/dl/android/maven2/org/jetbrains/kotlin/kotlin-compiler-runner/2.2.10/kotlin-compiler-runner-2.2.10.pom]
+Resource missing. [HTTP GET: https://dl.google.com/dl/android/maven2/org/jetbrains/kotlin/kotlin-gradle-plugin-model/2.2.10/kotlin-gradle-plugin-model-2.2.10.pom]
+Downloading https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/fus-statistics-gradle-plugin/2.2.10/fus-statistics-gradle-plugin-2.2.10.pom to /data/data/com.termux/files/home/.gradle/.tmp/gradle_download8267005672619007693bin
+Downloading https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-gradle-plugin-api/2.2.10/kotlin-gradle-plugin-api-2.2.10.pom to /data/data/com.termux/files/home/.gradle/.tmp/gradle_download15424902959454616481bin
+Downloading https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-gradle-plugin-model/2.2.10/kotlin-gradle-plugin-model-2.2.10.pom to /data/data/com.termux/files/home/.gradle/.tmp/gradle_download6109479358306955465bin
+Downloading https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-compiler-runner/2.2.10/kotlin-compiler-runner-2.2.10.pom to /data/data/com.termux/files/home/.gradle/.tmp/gradle_download2185058005213033196bin
+Downloading https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/fus-statistics-gradle-plugin/2.2.10/fus-statistics-gradle-plugin-2.2.10.module to /data/data/com.termux/files/home/.gradle/.tmp/gradle_download2337929604323050891bin
+Downloading https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-gradle-plugin-api/2.2.10/kotlin-gradle-plugin-api-2.2.10.module to /data/data/com.termux/files/home/.gradle/.tmp/gradle_download10110945389859347700bin
+Downloading https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-gradle-plugin-model/2.2.10/kotlin-gradle-plugin-model-2.2.10.module to /data/data/com.termux/files/home/.gradle/.tmp/gradle_download17892882377417137159bin
+Resource missing. [HTTP GET: https://dl.google.com/dl/android/maven2/com/google/errorprone/error_prone_annotations/2.18.0/error_prone_annotations-2.18.0.pom]
+Downloading https://repo.maven.apache.org/maven2/com/google/errorprone/error_prone_annotations/2.18.0/error_prone_annotations-2.18.0.pom to /data/data/com.termux/files/home/.gradle/.tmp/gradle_download6373624210863550488bin
+Resource missing. [HTTP GET: https://dl.google.com/dl/android/maven2/com/google/errorprone/error_prone_parent/2.18.0/error_prone_parent-2.18.0.pom]
+Downloading https://repo.maven.apache.org/maven2/com/google/errorprone/error_prone_parent/2.18.0/error_prone_parent-2.18.0.pom to /data/data/com.termux/files/home/.gradle/.tmp/gradle_download17314196277273530035bin
+Resource missing. [HTTP GET: https://dl.google.com/dl/android/maven2/com/google/code/findbugs/jsr305/3.0.2/jsr305-3.0.2.pom]
+Resource missing. [HTTP GET: https://dl.google.com/dl/android/maven2/com/google/j2objc/j2objc-annotations/2.8/j2objc-annotations-2.8.pom]
+Downloading https://repo.maven.apache.org/maven2/com/google/code/findbugs/jsr305/3.0.2/jsr305-3.0.2.pom to /data/data/com.termux/files/home/.gradle/.tmp/gradle_download4204156530248543612bin
+Downloading https://repo.maven.apache.org/maven2/com/google/j2objc/j2objc-annotations/2.8/j2objc-annotations-2.8.pom to /data/data/com.termux/files/home/.gradle/.tmp/gradle_download8686317558057442343bin
+Resource missing. [HTTP GET: https://dl.google.com/dl/android/maven2/org/sonatype/oss/oss-parent/9/oss-parent-9.pom]
+Downloading https://repo.maven.apache.org/maven2/org/sonatype/oss/oss-parent/9/oss-parent-9.pom to /data/data/com.termux/files/home/.gradle/.tmp/gradle_download12264837536238697628bin
+Resource missing. [HTTP GET: https://dl.google.com/dl/android/maven2/com/google/errorprone/error_prone_annotations/2.27.0/error_prone_annotations-2.27.0.pom]
+Downloading https://repo.maven.apache.org/maven2/com/google/errorprone/error_prone_annotations/2.27.0/error_prone_annotations-2.27.0.pom to /data/data/com.termux/files/home/.gradle/.tmp/gradle_download12608016743663592866bin
+Resource missing. [HTTP GET: https://dl.google.com/dl/android/maven2/com/google/errorprone/error_prone_parent/2.27.0/error_prone_parent-2.27.0.pom]
+Downloading https://repo.maven.apache.org/maven2/com/google/errorprone/error_prone_parent/2.27.0/error_prone_parent-2.27.0.pom to /data/data/com.termux/files/home/.gradle/.tmp/gradle_download1307677181344970829bin
+Resource missing. [HTTP GET: https://dl.google.com/dl/android/maven2/org/checkerframework/checker-qual/2.5.8/checker-qual-2.5.8.pom]
+Resource missing. [HTTP GET: https://dl.google.com/dl/android/maven2/com/google/flatbuffers/flatbuffers-java/1.12.0/flatbuffers-java-1.12.0.pom]
+Downloading https://repo.maven.apache.org/maven2/org/checkerframework/checker-qual/2.5.8/checker-qual-2.5.8.pom to /data/data/com.termux/files/home/.gradle/.tmp/gradle_download4180377289218413574bin
+Downloading https://repo.maven.apache.org/maven2/com/google/flatbuffers/flatbuffers-java/1.12.0/flatbuffers-java-1.12.0.pom to /data/data/com.termux/files/home/.gradle/.tmp/gradle_download7247258754226271747bin
+Downloading https://dl.google.com/dl/android/maven2/com/android/tools/build/manifest-merger/32.3.1/manifest-merger-32.3.1.pom to /data/data/com.termux/files/home/.gradle/.tmp/gradle_download6660369846655519568bin
+Downloading https://dl.google.com/dl/android/maven2/com/android/tools/analytics-library/tracker/32.3.1/tracker-32.3.1.pom to /data/data/com.termux/files/home/.gradle/.tmp/gradle_download12860516004402126173bin
+Downloading https://dl.google.com/dl/android/maven2/com/android/zipflinger/9.3.1/zipflinger-9.3.1.pom to /data/data/com.termux/files/home/.gradle/.tmp/gradle_download11020126398750215447bin
+Downloading https://dl.google.com/dl/android/maven2/com/android/signflinger/9.3.1/signflinger-9.3.1.pom to /data/data/com.termux/files/home/.gradle/.tmp/gradle_download13824905359532642317bin
+Resource missing. [HTTP GET: https://dl.google.com/dl/android/maven2/com/squareup/javawriter/2.5.0/javawriter-2.5.0.pom]
+Downloading https://dl.google.com/dl/android/maven2/com/android/tools/build/apkzlib/9.3.1/apkzlib-9.3.1.pom to /data/data/com.termux/files/home/.gradle/.tmp/gradle_download13555309831041328582bin
+Downloading https://dl.google.com/dl/android/maven2/com/android/tools/build/apksig/9.3.1/apksig-9.3.1.pom to /data/data/com.termux/files/home/.gradle/.tmp/gradle_download5112863690543005525bin
+Downloading https://dl.google.com/dl/android/maven2/com/android/tools/build/manifest-merger/32.3.1/manifest-merger-32.3.1.module to /data/data/com.termux/files/home/.gradle/.tmp/gradle_download10493072995970622652bin
+Downloading https://repo.maven.apache.org/maven2/com/squareup/javawriter/2.5.0/javawriter-2.5.0.pom to /data/data/com.termux/files/home/.gradle/.tmp/gradle_download17076505405968528146bin
+Resource missing. [HTTP GET: https://dl.google.com/dl/android/maven2/org/checkerframework/checker-qual/3.43.0/checker-qual-3.43.0.pom]
+Downloading https://repo.maven.apache.org/maven2/org/checkerframework/checker-qual/3.43.0/checker-qual-3.43.0.pom to /data/data/com.termux/files/home/.gradle/.tmp/gradle_download17765620467788469684bin
+Downloading https://repo.maven.apache.org/maven2/org/checkerframework/checker-qual/3.43.0/checker-qual-3.43.0.module to /data/data/com.termux/files/home/.gradle/.tmp/gradle_download3073002439967816746bin
+Resource missing. [HTTP GET: https://dl.google.com/dl/android/maven2/com/google/errorprone/error_prone_annotations/2.36.0/error_prone_annotations-2.36.0.pom]
+Downloading https://repo.maven.apache.org/maven2/com/google/errorprone/error_prone_annotations/2.36.0/error_prone_annotations-2.36.0.pom to /data/data/com.termux/files/home/.gradle/.tmp/gradle_download13042961079751329128bin
+Resource missing. [HTTP GET: https://dl.google.com/dl/android/maven2/com/google/errorprone/error_prone_parent/2.36.0/error_prone_parent-2.36.0.pom]
+Downloading https://repo.maven.apache.org/maven2/com/google/errorprone/error_prone_parent/2.36.0/error_prone_parent-2.36.0.pom to /data/data/com.termux/files/home/.gradle/.tmp/gradle_download2183237496969489784bin
+Resource missing. [HTTP GET: https://dl.google.com/dl/android/maven2/com/google/j2objc/j2objc-annotations/3.0.0/j2objc-annotations-3.0.0.pom]
+Downloading https://repo.maven.apache.org/maven2/com/google/j2objc/j2objc-annotations/3.0.0/j2objc-annotations-3.0.0.pom to /data/data/com.termux/files/home/.gradle/.tmp/gradle_download2179595561782347523bin
+Resource missing. [HTTP GET: https://dl.google.com/dl/android/maven2/com/google/guava/failureaccess/1.0.2/failureaccess-1.0.2.pom]
+Resource missing. [HTTP GET: https://dl.google.com/dl/android/maven2/com/google/guava/listenablefuture/9999.0-empty-to-avoid-conflict-with-guava/listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.pom]
+Downloading https://repo.maven.apache.org/maven2/com/google/guava/failureaccess/1.0.2/failureaccess-1.0.2.pom to /data/data/com.termux/files/home/.gradle/.tmp/gradle_download14638064874047043340bin
+Downloading https://repo.maven.apache.org/maven2/com/google/guava/listenablefuture/9999.0-empty-to-avoid-conflict-with-guava/listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.pom to /data/data/com.termux/files/home/.gradle/.tmp/gradle_download13821457786000786211bin
+Resource missing. [HTTP GET: https://dl.google.com/dl/android/maven2/com/google/guava/guava-parent/26.0-android/guava-parent-26.0-android.pom]
+Downloading https://repo.maven.apache.org/maven2/com/google/guava/guava-parent/26.0-android/guava-parent-26.0-android.pom to /data/data/com.termux/files/home/.gradle/.tmp/gradle_download477576799079234627bin
+Resource missing. [HTTP GET: https://dl.google.com/dl/android/maven2/org/apache/commons/commons-lang3/3.16.0/commons-lang3-3.16.0.pom]
+Resource missing. [HTTP GET: https://dl.google.com/dl/android/maven2/commons-codec/commons-codec/1.17.1/commons-codec-1.17.1.pom]
+Downloading https://repo.maven.apache.org/maven2/org/apache/commons/commons-lang3/3.16.0/commons-lang3-3.16.0.pom to /data/data/com.termux/files/home/.gradle/.tmp/gradle_download10870066127323342254bin
+Downloading https://repo.maven.apache.org/maven2/commons-codec/commons-codec/1.17.1/commons-codec-1.17.1.pom to /data/data/com.termux/files/home/.gradle/.tmp/gradle_download4330761961944869247bin
+Resource missing. [HTTP GET: https://dl.google.com/dl/android/maven2/org/apache/commons/commons-parent/71/commons-parent-71.pom]
+Downloading https://repo.maven.apache.org/maven2/org/apache/commons/commons-parent/71/commons-parent-71.pom to /data/data/com.termux/files/home/.gradle/.tmp/gradle_download5366486395459004429bin
+Resource missing. [HTTP GET: https://dl.google.com/dl/android/maven2/org/apache/apache/32/apache-32.pom]
+Downloading https://repo.maven.apache.org/maven2/org/apache/apache/32/apache-32.pom to /data/data/com.termux/files/home/.gradle/.tmp/gradle_download14139793227223793936bin
+Resource missing. [HTTP GET: https://dl.google.com/dl/android/maven2/org/bouncycastle/bcutil-jdk18on/1.79/bcutil-jdk18on-1.79.pom]
+Downloading https://repo.maven.apache.org/maven2/org/bouncycastle/bcutil-jdk18on/1.79/bcutil-jdk18on-1.79.pom to /data/data/com.termux/files/home/.gradle/.tmp/gradle_download7165672342556759630bin
+Resource missing. [HTTP GET: https://dl.google.com/dl/android/maven2/org/jetbrains/kotlinx/kotlinx-coroutines-core-jvm/1.9.0/kotlinx-coroutines-core-jvm-1.9.0.pom]
+Downloading https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-coroutines-core-jvm/1.9.0/kotlinx-coroutines-core-jvm-1.9.0.pom to /data/data/com.termux/files/home/.gradle/.tmp/gradle_download12026490322650647824bin
+Downloading https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-coroutines-core-jvm/1.9.0/kotlinx-coroutines-core-jvm-1.9.0.module to /data/data/com.termux/files/home/.gradle/.tmp/gradle_download7852811066137513736bin
+Resource missing. [HTTP GET: https://dl.google.com/dl/android/maven2/commons-logging/commons-logging/1.2/commons-logging-1.2.pom]
+Downloading https://repo.maven.apache.org/maven2/commons-logging/commons-logging/1.2/commons-logging-1.2.pom to /data/data/com.termux/files/home/.gradle/.tmp/gradle_download6473896085626147746bin
+Resource missing. [HTTP GET: https://dl.google.com/dl/android/maven2/org/apache/commons/commons-parent/34/commons-parent-34.pom]
+Downloading https://repo.maven.apache.org/maven2/org/apache/commons/commons-parent/34/commons-parent-34.pom to /data/data/com.termux/files/home/.gradle/.tmp/gradle_download2886733621176887516bin
+Resource missing. [HTTP GET: https://dl.google.com/dl/android/maven2/org/apache/apache/13/apache-13.pom]
+Downloading https://repo.maven.apache.org/maven2/org/apache/apache/13/apache-13.pom to /data/data/com.termux/files/home/.gradle/.tmp/gradle_download6131573192551507341bin
+Resource missing. [HTTP GET: https://dl.google.com/dl/android/maven2/net/java/dev/jna/jna/5.6.0/jna-5.6.0.pom]
+Downloading https://repo.maven.apache.org/maven2/net/java/dev/jna/jna/5.6.0/jna-5.6.0.pom to /data/data/com.termux/files/home/.gradle/.tmp/gradle_download10285409027131250409bin
+Resource missing. [HTTP GET: https://dl.google.com/dl/android/maven2/org/jetbrains/kotlin/kotlin-stdlib-jdk7/2.2.10/kotlin-stdlib-jdk7-2.2.10.pom]
+Downloading https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib-jdk7/2.2.10/kotlin-stdlib-jdk7-2.2.10.pom to /data/data/com.termux/files/home/.gradle/.tmp/gradle_download8666983110611521847bin
+Resource missing. [HTTP GET: https://dl.google.com/dl/android/maven2/org/jetbrains/kotlin/kotlin-gradle-plugin-annotations/2.2.10/kotlin-gradle-plugin-annotations-2.2.10.pom]
+Resource missing. [HTTP GET: https://dl.google.com/dl/android/maven2/org/jetbrains/kotlin/kotlin-tooling-core/2.2.10/kotlin-tooling-core-2.2.10.pom]
+Downloading https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-tooling-core/2.2.10/kotlin-tooling-core-2.2.10.pom to /data/data/com.termux/files/home/.gradle/.tmp/gradle_download18432693465063581251bin
+Downloading https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-gradle-plugin-annotations/2.2.10/kotlin-gradle-plugin-annotations-2.2.10.pom to /data/data/com.termux/files/home/.gradle/.tmp/gradle_download13238045606065797693bin
+Resource missing. [HTTP GET: https://dl.google.com/dl/android/maven2/org/jetbrains/kotlin/kotlin-native-utils/2.2.10/kotlin-native-utils-2.2.10.pom]
+Downloading https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-native-utils/2.2.10/kotlin-native-utils-2.2.10.pom to /data/data/com.termux/files/home/.gradle/.tmp/gradle_download7954397458039682996bin
+Resource missing. [HTTP GET: https://dl.google.com/dl/android/maven2/org/jetbrains/kotlin/kotlin-build-tools-api/2.2.10/kotlin-build-tools-api-2.2.10.pom]
+Downloading https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-build-tools-api/2.2.10/kotlin-build-tools-api-2.2.10.pom to /data/data/com.termux/files/home/.gradle/.tmp/gradle_download6522365994339972394bin
+Resource missing. [HTTP GET: https://dl.google.com/dl/android/maven2/org/jetbrains/kotlin/kotlin-util-io/2.2.10/kotlin-util-io-2.2.10.pom]
+Resource missing. [HTTP GET: https://dl.google.com/dl/android/maven2/org/jetbrains/kotlin/kotlin-util-klib/2.2.10/kotlin-util-klib-2.2.10.pom]
+Downloading https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-util-io/2.2.10/kotlin-util-io-2.2.10.pom to /data/data/com.termux/files/home/.gradle/.tmp/gradle_download6942975993489445320bin
+Downloading https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-util-klib/2.2.10/kotlin-util-klib-2.2.10.pom to /data/data/com.termux/files/home/.gradle/.tmp/gradle_download3628954217268277708bin
+Resource missing. [HTTP GET: https://dl.google.com/dl/android/maven2/org/jetbrains/kotlin/kotlin-daemon-client/2.2.10/kotlin-daemon-client-2.2.10.pom]
+Downloading https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-daemon-client/2.2.10/kotlin-daemon-client-2.2.10.pom to /data/data/com.termux/files/home/.gradle/.tmp/gradle_download5152489215222253661bin
+Downloading https://dl.google.com/dl/android/maven2/com/android/tools/sdk-common/32.3.1/sdk-common-32.3.1.jar to /data/data/com.termux/files/home/.gradle/.tmp/gradle_download7285425552936789786bin
+Downloading https://dl.google.com/dl/android/maven2/com/android/tools/build/gradle-common-api/9.3.1/gradle-common-api-9.3.1.jar to /data/data/com.termux/files/home/.gradle/.tmp/gradle_download10451990123389598899bin
+Downloading https://dl.google.com/dl/android/maven2/com/android/tools/build/gradle-api/9.3.1/gradle-api-9.3.1.jar to /data/data/com.termux/files/home/.gradle/.tmp/gradle_download12533161286348971140bin
+Downloading https://dl.google.com/dl/android/maven2/com/android/tools/lint/lint-model/32.3.1/lint-model-32.3.1.jar to /data/data/com.termux/files/home/.gradle/.tmp/gradle_download13004706288625714388bin
+Downloading https://dl.google.com/dl/android/maven2/com/android/tools/build/manifest-merger/32.3.1/manifest-merger-32.3.1.jar to /data/data/com.termux/files/home/.gradle/.tmp/gradle_download3552274542401150514bin
+Downloading https://dl.google.com/dl/android/maven2/com/android/tools/build/builder/9.3.1/builder-9.3.1.jar to /data/data/com.termux/files/home/.gradle/.tmp/gradle_download12587997575343315467bin
+Downloading https://dl.google.com/dl/android/maven2/com/android/tools/build/gradle/9.3.1/gradle-9.3.1.jar to /data/data/com.termux/files/home/.gradle/.tmp/gradle_download5940251814330846545bin
+Downloading https://dl.google.com/dl/android/maven2/com/android/tools/build/gradle-settings-api/9.3.1/gradle-settings-api-9.3.1.jar to /data/data/com.termux/files/home/.gradle/.tmp/gradle_download14841367695339222829bin
+Downloading https://dl.google.com/dl/android/maven2/com/android/tools/sdklib/32.3.1/sdklib-32.3.1.jar to /data/data/com.termux/files/home/.gradle/.tmp/gradle_download15091368259901689380bin
+Downloading https://dl.google.com/dl/android/maven2/com/android/tools/repository/32.3.1/repository-32.3.1.jar to /data/data/com.termux/files/home/.gradle/.tmp/gradle_download8754173136590036308bin
+Downloading https://dl.google.com/dl/android/maven2/com/android/tools/build/builder-test-api/9.3.1/builder-test-api-9.3.1.jar to /data/data/com.termux/files/home/.gradle/.tmp/gradle_download8976117608363445907bin
+Downloading https://dl.google.com/dl/android/maven2/com/android/tools/ddms/ddmlib/32.3.1/ddmlib-32.3.1.jar to /data/data/com.termux/files/home/.gradle/.tmp/gradle_download9523755490563605708bin
+Downloading https://dl.google.com/dl/android/maven2/com/android/tools/build/aaptcompiler/9.3.1/aaptcompiler-9.3.1.jar to /data/data/com.termux/files/home/.gradle/.tmp/gradle_download10881039197145572413bin
+Downloading https://dl.google.com/dl/android/maven2/com/android/tools/build/bundletool/1.18.3/bundletool-1.18.3.jar to /data/data/com.termux/files/home/.gradle/.tmp/gradle_download3672928597313024444bin
+Downloading https://dl.google.com/dl/android/maven2/com/android/tools/build/aapt2-proto/9.3.1-15703166/aapt2-proto-9.3.1-15703166.jar to /data/data/com.termux/files/home/.gradle/.tmp/gradle_download4609207485751689006bin
+Downloading https://dl.google.com/dl/android/maven2/com/android/tools/analytics-library/crash/32.3.1/crash-32.3.1.jar to /data/data/com.termux/files/home/.gradle/.tmp/gradle_download11082496358163048400bin
+Downloading https://dl.google.com/dl/android/maven2/com/android/tools/analytics-library/tracker/32.3.1/tracker-32.3.1.jar to /data/data/com.termux/files/home/.gradle/.tmp/gradle_download12085272679680707546bin
+Downloading https://dl.google.com/dl/android/maven2/com/android/tools/analytics-library/shared/32.3.1/shared-32.3.1.jar to /data/data/com.termux/files/home/.gradle/.tmp/gradle_download15766728738940661334bin
+Downloading https://dl.google.com/dl/android/maven2/com/android/tools/lint/lint-typedef-remover/32.3.1/lint-typedef-remover-32.3.1.jar to /data/data/com.termux/files/home/.gradle/.tmp/gradle_download9433771477261415875bin
+Downloading https://dl.google.com/dl/android/maven2/androidx/databinding/databinding-compiler-common/9.3.1/databinding-compiler-common-9.3.1.jar to /data/data/com.termux/files/home/.gradle/.tmp/gradle_download3167157258874698196bin
+Downloading https://dl.google.com/dl/android/maven2/androidx/databinding/databinding-common/9.3.1/databinding-common-9.3.1.jar to /data/data/com.termux/files/home/.gradle/.tmp/gradle_download1712297678255658775bin
+Downloading https://dl.google.com/dl/android/maven2/com/android/databinding/baseLibrary/9.3.1/baseLibrary-9.3.1.jar to /data/data/com.termux/files/home/.gradle/.tmp/gradle_download748445080249042839bin
+Downloading https://dl.google.com/dl/android/maven2/com/android/tools/layoutlib/layoutlib-api/32.3.1/layoutlib-api-32.3.1.jar to /data/data/com.termux/files/home/.gradle/.tmp/gradle_download18388491912456421188bin
+Downloading https://dl.google.com/dl/android/maven2/com/android/tools/utp/gradle-work-action-api/32.3.1/gradle-work-action-api-32.3.1.jar to /data/data/com.termux/files/home/.gradle/.tmp/gradle_download5834336693572272000bin
+Downloading https://dl.google.com/dl/android/maven2/com/android/tools/build/jetifier/jetifier-core/1.0.0-beta10/jetifier-core-1.0.0-beta10.jar to /data/data/com.termux/files/home/.gradle/.tmp/gradle_download7359764195466981996bin
+Downloading https://dl.google.com/dl/android/maven2/com/android/tools/build/jetifier/jetifier-processor/1.0.0-beta10/jetifier-processor-1.0.0-beta10.jar to /data/data/com.termux/files/home/.gradle/.tmp/gradle_download6103734250903034330bin
+Downloading https://dl.google.com/dl/android/maven2/com/android/tools/build/builder-model/9.3.1/builder-model-9.3.1.jar to /data/data/com.termux/files/home/.gradle/.tmp/gradle_download17275929188925419064bin
+Downloading https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-reflect/2.2.10/kotlin-reflect-2.2.10.jar to /data/data/com.termux/files/home/.gradle/.tmp/gradle_download8368821713930527735bin
+Downloading https://dl.google.com/dl/android/maven2/com/android/tools/dvlib/32.3.1/dvlib-32.3.1.jar to /data/data/com.termux/files/home/.gradle/.tmp/gradle_download13325499506279694301bin
+Downloading https://dl.google.com/dl/android/maven2/com/android/tools/common/32.3.1/common-32.3.1.jar to /data/data/com.termux/files/home/.gradle/.tmp/gradle_download11244561161844176542bin
+Downloading https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib-jdk8/2.2.10/kotlin-stdlib-jdk8-2.2.10.jar to /data/data/com.termux/files/home/.gradle/.tmp/gradle_download13583217954631581819bin
+Downloading https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-gradle-plugin-model/2.2.10/kotlin-gradle-plugin-model-2.2.10.jar to /data/data/com.termux/files/home/.gradle/.tmp/gradle_download4586135383106192728bin
+Downloading https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/fus-statistics-gradle-plugin/2.2.10/fus-statistics-gradle-plugin-2.2.10-gradle813.jar to /data/data/com.termux/files/home/.gradle/.tmp/gradle_download10525917061419664374bin
+Downloading https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-gradle-plugin-api/2.2.10/kotlin-gradle-plugin-api-2.2.10.jar to /data/data/com.termux/files/home/.gradle/.tmp/gradle_download16208219030074985912bin
+Downloading https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-gradle-plugin-api/2.2.10/kotlin-gradle-plugin-api-2.2.10-gradle813.jar to /data/data/com.termux/files/home/.gradle/.tmp/gradle_download13845399488096326211bin
+Downloading https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-gradle-plugin/2.2.10/kotlin-gradle-plugin-2.2.10-gradle813.jar to /data/data/com.termux/files/home/.gradle/.tmp/gradle_download6901766251974719163bin
+Downloading https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-compiler-runner/2.2.10/kotlin-compiler-runner-2.2.10.jar to /data/data/com.termux/files/home/.gradle/.tmp/gradle_download13676106138806655956bin
+Downloading https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-coroutines-core-jvm/1.9.0/kotlinx-coroutines-core-jvm-1.9.0.jar to /data/data/com.termux/files/home/.gradle/.tmp/gradle_download14660235299296422035bin
+Downloading https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib-jdk7/2.2.10/kotlin-stdlib-jdk7-2.2.10.jar to /data/data/com.termux/files/home/.gradle/.tmp/gradle_download8163640976983225614bin
+Downloading https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib/2.2.10/kotlin-stdlib-2.2.10.jar to /data/data/com.termux/files/home/.gradle/.tmp/gradle_download16339193546022270871bin
+Downloading https://repo.maven.apache.org/maven2/org/apache/httpcomponents/httpmime/4.5.6/httpmime-4.5.6.jar to /data/data/com.termux/files/home/.gradle/.tmp/gradle_download1064062034243356011bin
+Downloading https://repo.maven.apache.org/maven2/org/apache/commons/commons-compress/1.27.1/commons-compress-1.27.1.jar to /data/data/com.termux/files/home/.gradle/.tmp/gradle_download17010865369788685231bin

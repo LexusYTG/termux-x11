@@ -24,7 +24,8 @@ def aidlHeaders = layout.buildDirectory.dir('generated/aidl_headers').get().asFi
 android {
     namespace 'com.termux.x11'
     //noinspection GrDeprecatedAPIUsage
-    compileSdkVersion 34
+    compileSdkVersion 37
+    buildToolsVersion "37.0.0"
     ndkVersion termuxX11NdkVersion
     defaultConfig {
         minSdkVersion 24
@@ -40,6 +41,7 @@ android {
     compileOptions.sourceCompatibility JavaVersion.VERSION_1_9
     compileOptions.targetCompatibility JavaVersion.VERSION_1_9
     externalNativeBuild.cmake.path "src/main/cpp/CMakeLists.txt"
+    externalNativeBuild.cmake.version "4.1.2"
     packagingOptions.jniLibs.useLegacyPackaging false
     buildFeatures.aidl true
     buildFeatures.buildConfig true
