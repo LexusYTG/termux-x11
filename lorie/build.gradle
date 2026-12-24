@@ -36,12 +36,13 @@ android {
 
         consumerProguardFiles 'proguard-rules.pro'
         externalNativeBuild.cmake.arguments "-DLOADER=$rootDir/shell-loader/src/main/c/loader.cpp", "-DAIDL_HEADERS=$aidlHeaders", "-DAPPLICATION_ID=$hostApplicationId"
+        ndk.abiFilters "arm64-v8a"
     }
 
     compileOptions.sourceCompatibility JavaVersion.VERSION_1_9
     compileOptions.targetCompatibility JavaVersion.VERSION_1_9
     externalNativeBuild.cmake.path "src/main/cpp/CMakeLists.txt"
-    externalNativeBuild.cmake.version "4.1.2"
+    externalNativeBuild.cmake.version "4.5.2"
     packagingOptions.jniLibs.useLegacyPackaging false
     buildFeatures.aidl true
     buildFeatures.buildConfig true

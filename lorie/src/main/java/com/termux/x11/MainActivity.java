@@ -859,6 +859,8 @@ public class MainActivity extends AppCompatActivity {
         orientationListener.enable();
         setTerminalToolbarView();
         getLorieView().requestFocus();
+        if (!getLorieView().connected())
+            startTermux();
 
         lastServerHeartbeat = lastServerWatchdogRun = SystemClock.uptimeMillis();
         handler.postDelayed(serverWatchdog, SERVER_WATCHDOG_INTERVAL_MS);
@@ -994,31 +996,97 @@ public class MainActivity extends AppCompatActivity {
     private int ekbarContentInset = 0;
     private GamepadView gamepad;
 
+    private int padHeight = 0;
+    private final View.OnLayoutChangeListener padLayout = (v, l, t, r, b, ol, ot, or, ob) -> v.post(this::layoutGamepad);
+
     public void toggleGamepad() {
         if (gamepad != null) {
             closeGamepad();
             return;
         }
-        if (imeHeight == 0)
-            imeHeight = Math.round(frm.getHeight() * 0.4f);
-
+        padHeight = imeHeight;
         LorieView view = getLorieView();
         gamepad = new GamepadView(this, view);
         view.keyboardBlocked = true;
         view.setKeyboardVisible(false);
-        ((ViewGroup) frm.getParent()).addView(gamepad,
-                new FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, imeHeight, Gravity.BOTTOM));
-        setTerminalToolbarViewLayout();
+        ViewGroup root = (ViewGroup) frm.getParent();
+        root.addView(gamepad, new FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT, Gravity.BOTTOM));
+        root.addOnLayoutChangeListener(padLayout);
+        layoutGamepad();
+    }
+
+    // Vertical: mando abajo. Horizontal: imagen cuadrada al centro y medio mando a cada lado.
+    private void layoutGamepad() {
+        if (gamepad == null)
+            return;
+        View root = (View) frm.getParent();
+        int w = root.getWidth(), h = root.getHeight();
+        boolean land = w > h;
+        int ime = land ? 0 : (padHeight > 0 && padHeight < h / 2 ? padHeight : Math.round(h * 0.4f));
+        setFrame(land ? Math.min(h, w / 2) : FrameLayout.LayoutParams.MATCH_PARENT, land ? Gravity.CENTER_HORIZONTAL : Gravity.NO_GRAVITY);
+        ViewGroup.LayoutParams p = gamepad.getLayoutParams();
+        int height = land ? FrameLayout.LayoutParams.MATCH_PARENT : ime;
+        if (p.height != height) {
+            p.height = height;
+            gamepad.setLayoutParams(p);
+        }
+        if (imeHeight != ime) {
+            imeHeight = ime;
+            setTerminalToolbarViewLayout();
+        }
+    }
+
+    private void setFrame(int width, int gravity) {
+        FrameLayout.LayoutParams p = (FrameLayout.LayoutParams) frm.getLayoutParams();
+        if (p.width != width || p.gravity != gravity) {
+            p.width = width;
+            p.gravity = gravity;
+            frm.setLayoutParams(p);
+        }
     }
 
     private void closeGamepad() {
         if (gamepad == null)
             return;
         gamepad.releaseAll();
-        ((ViewGroup) gamepad.getParent()).removeView(gamepad);
+        ViewGroup root = (ViewGroup) gamepad.getParent();
+        root.removeOnLayoutChangeListener(padLayout);
+        root.removeView(gamepad);
         gamepad = null;
+        setFrame(FrameLayout.LayoutParams.MATCH_PARENT, Gravity.NO_GRAVITY);
+        imeHeight = 0;
+        setTerminalToolbarViewLayout();
         getLorieView().keyboardBlocked = false;
         getLorieView().setKeyboardVisible(true);
+    }
+
+    private long lastTermuxStart = 0;
+
+    // Pide a Termux que levante el servidor X y XFCE (si ya corren, no hace nada).
+    private void startTermux() {
+        String permission = "com.termux.permission.RUN_COMMAND";
+        if (checkSelfPermission(permission) != android.content.pm.PackageManager.PERMISSION_GRANTED) {
+            if (lastTermuxStart == 0)
+                requestPermissions(new String[]{permission}, 77);
+            lastTermuxStart = 1;
+            return;
+        }
+        if (lastTermuxStart > 1 && SystemClock.uptimeMillis() - lastTermuxStart < 15000)
+            return;
+        lastTermuxStart = SystemClock.uptimeMillis();
+        String script = "export DISPLAY=:0; "
+                + "pgrep -f '[t]ermux-x11 :0|[c]om.termux.x11.Loader' >/dev/null || { termux-x11 :0 & sleep 3; }; "
+                + "pgrep -f '[x]fce4-session' >/dev/null || startxfce4; wait";
+        Intent i = new Intent("com.termux.RUN_COMMAND");
+        i.setClassName("com.termux", "com.termux.app.RunCommandService");
+        i.putExtra("com.termux.RUN_COMMAND_PATH", "/data/data/com.termux/files/usr/bin/bash");
+        i.putExtra("com.termux.RUN_COMMAND_ARGUMENTS", new String[]{"-lc", script});
+        i.putExtra("com.termux.RUN_COMMAND_BACKGROUND", true);
+        try {
+            startForegroundService(i);
+        } catch (Exception e) {
+            android.util.Log.e("LorieLauncher", "No pude iniciar Termux", e);
+        }
     }
 
     private int imeHeight = 0;
@@ -1089,7 +1157,8 @@ public class MainActivity extends AppCompatActivity {
             return;
 
         if (newConfig.orientation != orientation) {
-            closeGamepad();
+            if (gamepad != null)
+                gamepad.releaseAll();
             getLorieView().setKeyboardVisible(false);
         }
 

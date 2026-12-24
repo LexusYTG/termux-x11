@@ -11,7 +11,7 @@ import android.view.View;
 
 import com.termux.x11.input.InputStub;
 
-/** Mando virtual: stick WASD, stick de mouse, A/B, rueda y espacio. */
+/** Mando virtual: stick WASD, touchpad, A/B, rueda y espacio. */
 @SuppressLint("ViewConstructor")
 public class GamepadView extends View {
     private static final int NONE = -1, MOVE = 0, LOOK = 1, A = 2, B = 3, WHEEL = 4, SPACE = 5;
@@ -22,33 +22,34 @@ public class GamepadView extends View {
     private final int[] owner = new int[32];
     private final boolean[] held = new boolean[6];
     private final boolean[] keyDown = new boolean[4];
-    private float moveX, moveY, lookX, lookY, wheelY;
-    private boolean ticking;
-
-    private final Runnable tick = new Runnable() {
-        @Override
-        public void run() {
-            if (!held[LOOK]) {
-                ticking = false;
-                return;
-            }
-            float len = (float) Math.hypot(lookX, lookY);
-            if (len > 0.12f) // zona muerta; la curva da precisión cerca del centro
-                x.sendMouseEvent(lookX * len * 18, lookY * len * 18, 0, false, true);
-            postDelayed(this, 16);
-        }
-    };
+    private float moveX, moveY, lastX, lastY, wheelY;
 
     public GamepadView(Context context, LorieView view) {
         super(context);
         x = view;
         java.util.Arrays.fill(owner, NONE);
-        setBackgroundColor(Color.BLACK);
     }
 
-    // Posiciones relativas al tamaño del panel: {centro x, centro y, radio}
+    private boolean land() {
+        View root = (View) getParent();
+        return root != null && root.getWidth() > root.getHeight();
+    }
+
+    // {centro x, centro y, radio}
     private float[] spot(int c) {
-        float w = getWidth(), h = getHeight(), u = Math.min(w, h * 1.5f);
+        float w = getWidth(), h = getHeight();
+        if (land()) {
+            float p = (w - Math.min(h, w / 2)) / 2, u = Math.min(p * 2, h * 1.3f), r = w - p;
+            switch (c) {
+                case MOVE:  return new float[]{p * .50f, h * .42f, u * .16f};
+                case LOOK:  return new float[]{r + p * .50f, h * .46f, u * .16f};
+                case A:     return new float[]{r + p * .28f, h * .14f, u * .075f};
+                case B:     return new float[]{r + p * .72f, h * .14f, u * .075f};
+                case WHEEL: return new float[]{r + p * .50f, h * .83f, u * .065f};
+                default:    return new float[]{p * .50f, h * .82f, u * .09f};
+            }
+        }
+        float u = Math.min(w, h * 1.5f);
         switch (c) {
             case MOVE:  return new float[]{w * .20f, h * .38f, u * .16f};
             case LOOK:  return new float[]{w * .80f, h * .64f, u * .16f};
@@ -59,8 +60,16 @@ public class GamepadView extends View {
         }
     }
 
+    // Medio ancho y medio alto del touchpad
+    private float[] pad() {
+        float w = getWidth(), h = getHeight();
+        return land() ? new float[]{(w - Math.min(h, w / 2)) * .22f, h * .17f} : new float[]{w * .18f, h * .24f};
+    }
+
     private boolean hit(int c, float px, float py) {
         float[] s = spot(c);
+        if (c == LOOK)
+            return Math.abs(px - s[0]) <= pad()[0] && Math.abs(py - s[1]) <= pad()[1];
         float rx = c == SPACE ? s[2] * 2.6f : s[2] * 1.2f;
         float ry = c == WHEEL ? s[2] * 2.4f : s[2] * 1.2f;
         return Math.abs(px - s[0]) <= rx && Math.abs(py - s[1]) <= ry;
@@ -76,19 +85,23 @@ public class GamepadView extends View {
                 canvas.drawRoundRect(cx - r * 2.5f, cy - r * .8f, cx + r * 2.5f, cy + r * .8f, r * .5f, r * .5f, paint);
             else if (c == WHEEL)
                 canvas.drawRoundRect(cx - r, cy - r * 2.2f, cx + r, cy + r * 2.2f, r, r, paint);
+            else if (c == LOOK)
+                canvas.drawRoundRect(cx - pad()[0], cy - pad()[1], cx + pad()[0], cy + pad()[1], r * .2f, r * .2f, paint);
             else
                 canvas.drawCircle(cx, cy, r, paint);
 
             paint.setColor(Color.WHITE);
             paint.setTextAlign(Paint.Align.CENTER);
             paint.setTextSize(r * .7f);
-            if (c == MOVE || c == LOOK) {
-                float dx = c == MOVE ? moveX : lookX, dy = c == MOVE ? moveY : lookY;
+            if (c == LOOK) {
+                paint.setTextSize(r * .22f);
+                canvas.drawText("touchpad", cx, cy, paint);
+            } else if (c == MOVE) {
                 paint.setAlpha(150);
-                canvas.drawCircle(cx + dx * r * .6f, cy + dy * r * .6f, r * .42f, paint);
+                canvas.drawCircle(cx + moveX * r * .6f, cy + moveY * r * .6f, r * .42f, paint);
                 paint.setAlpha(255);
                 paint.setTextSize(r * .22f);
-                canvas.drawText(c == MOVE ? "WASD" : "mouse", cx, cy - r * .7f, paint);
+                canvas.drawText("WASD", cx, cy - r * .7f, paint);
             } else {
                 String label = c == A ? "A" : c == B ? "B" : c == WHEEL ? "↕" : "espacio";
                 canvas.drawText(label, cx, cy + paint.getTextSize() * .35f, paint);
@@ -105,6 +118,8 @@ public class GamepadView extends View {
                 if (!held[c] && hit(c, e.getX(i), e.getY(i))) {
                     owner[e.getPointerId(i)] = c;
                     press(c, true);
+                    lastX = e.getX(i);
+                    lastY = e.getY(i);
                     if (c == WHEEL)
                         wheelY = e.getY(i);
                     else
@@ -124,7 +139,8 @@ public class GamepadView extends View {
             releaseAll();
         }
         invalidate();
-        return true;
+        // Lo que no toca un control pasa a la pantalla o a la barra de abajo.
+        return action != MotionEvent.ACTION_DOWN || owner[e.getPointerId(i)] != NONE;
     }
 
     private void press(int c, boolean down) {
@@ -138,13 +154,6 @@ public class GamepadView extends View {
         else if (c == MOVE && !down) {
             moveX = moveY = 0;
             wasd();
-        } else if (c == LOOK) {
-            if (!down)
-                lookX = lookY = 0;
-            else if (!ticking) {
-                ticking = true;
-                post(tick);
-            }
         }
     }
 
@@ -155,19 +164,21 @@ public class GamepadView extends View {
             wheelY = py;
             return;
         }
-        if (c != MOVE && c != LOOK)
+        if (c == LOOK) {
+            // Relativo, como un touchpad: el mouse se mueve lo que se desliza el dedo.
+            x.sendMouseEvent((px - lastX) * 1.6f, (py - lastY) * 1.6f, 0, false, true);
+            lastX = px;
+            lastY = py;
+            return;
+        }
+        if (c != MOVE)
             return;
         float[] s = spot(c);
         float dx = (px - s[0]) / s[2], dy = (py - s[1]) / s[2];
         float len = Math.max(1f, (float) Math.hypot(dx, dy));
-        if (c == MOVE) {
-            moveX = dx / len;
-            moveY = dy / len;
-            wasd();
-        } else {
-            lookX = dx / len;
-            lookY = dy / len;
-        }
+        moveX = dx / len;
+        moveY = dy / len;
+        wasd();
     }
 
     private void wasd() {
