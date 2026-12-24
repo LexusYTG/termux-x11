@@ -859,8 +859,7 @@ public class MainActivity extends AppCompatActivity {
         orientationListener.enable();
         setTerminalToolbarView();
         getLorieView().requestFocus();
-        if (!getLorieView().connected())
-            startTermux();
+        startTermux();
 
         lastServerHeartbeat = lastServerWatchdogRun = SystemClock.uptimeMillis();
         handler.postDelayed(serverWatchdog, SERVER_WATCHDOG_INTERVAL_MS);
@@ -962,14 +961,14 @@ public class MainActivity extends AppCompatActivity {
             int pos = getPagerPosition();
 
             // The window is not resized for the keyboard, so a bar along a side has to end above it.
-            layoutParams.width = (pos == PAGER_POSITION_LEFT || pos == PAGER_POSITION_RIGHT) ? frm.getHeight() - imeHeight : frm.getWidth();
+            layoutParams.width = (pos == PAGER_POSITION_LEFT || pos == PAGER_POSITION_RIGHT) ? frm.getHeight() - imeHeight : (padBarWidth > 0 ? padBarWidth : ((View) frm.getParent()).getWidth());
             layoutParams.height = Math.round(37.5f * getResources().getDisplayMetrics().density *
                     (extraKeysInfo == null ? 0 : extraKeysInfo.getMatrix().length));
 
             switch (pos) {
                 case PAGER_POSITION_TOP:
                 case PAGER_POSITION_BOTTOM:
-                    layoutParams.gravity = (pos == PAGER_POSITION_TOP ? Gravity.TOP : Gravity.BOTTOM) | Gravity.LEFT;
+                    layoutParams.gravity = (pos == PAGER_POSITION_TOP ? Gravity.TOP : Gravity.BOTTOM) | (padBarWidth > 0 ? Gravity.CENTER_HORIZONTAL : Gravity.LEFT);
                     // reset everything we set for "left" and "right"
                     pager.setPivotX(layoutParams.width / 2f);
                     pager.setPivotY(layoutParams.width / 2f);
@@ -994,9 +993,45 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private int ekbarContentInset = 0;
+    public void showApps() {
+        android.content.pm.PackageManager pm = getPackageManager();
+        Intent query = new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER);
+        java.util.List<android.content.pm.ResolveInfo> apps = pm.queryIntentActivities(query, 0);
+        java.util.Collections.sort(apps, new android.content.pm.ResolveInfo.DisplayNameComparator(pm));
+        int size = Math.round(40 * getResources().getDisplayMetrics().density);
+        android.widget.ArrayAdapter<android.content.pm.ResolveInfo> adapter =
+                new android.widget.ArrayAdapter<android.content.pm.ResolveInfo>(this, android.R.layout.simple_list_item_1, apps) {
+            @NonNull
+            @Override
+            public View getView(int position, View convert, @NonNull ViewGroup parent) {
+                android.widget.TextView row = (android.widget.TextView) super.getView(position, convert, parent);
+                android.content.pm.ResolveInfo app = getItem(position);
+                row.setText(app.loadLabel(pm));
+                android.graphics.drawable.Drawable icon = app.loadIcon(pm);
+                icon.setBounds(0, 0, size, size);
+                row.setCompoundDrawables(icon, null, null, null);
+                row.setCompoundDrawablePadding(size / 3);
+                return row;
+            }
+        };
+        new android.app.AlertDialog.Builder(this)
+                .setTitle("Apps")
+                .setAdapter(adapter, (dialog, which) -> {
+                    android.content.pm.ActivityInfo a = apps.get(which).activityInfo;
+                    Intent open = new Intent(query).setClassName(a.packageName, a.name)
+                            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED);
+                    try {
+                        startActivity(open);
+                    } catch (Exception e) {
+                        Toast.makeText(this, "No pude abrir la app", Toast.LENGTH_SHORT).show();
+                    }
+                })
+                .show();
+    }
+
     private GamepadView gamepad;
 
-    private int padHeight = 0;
+    private int padHeight = 0, padBarWidth = 0;
     private final View.OnLayoutChangeListener padLayout = (v, l, t, r, b, ol, ot, or, ob) -> v.post(this::layoutGamepad);
 
     public void toggleGamepad() {
@@ -1016,14 +1051,22 @@ public class MainActivity extends AppCompatActivity {
     }
 
     // Vertical: mando abajo. Horizontal: imagen cuadrada al centro y medio mando a cada lado.
-    private void layoutGamepad() {
+    void layoutGamepad() {
         if (gamepad == null)
             return;
         View root = (View) frm.getParent();
         int w = root.getWidth(), h = root.getHeight();
         boolean land = w > h;
         int ime = land ? 0 : (padHeight > 0 && padHeight < h / 2 ? padHeight : Math.round(h * 0.4f));
-        setFrame(land ? Math.min(h, w / 2) : FrameLayout.LayoutParams.MATCH_PARENT, land ? Gravity.CENTER_HORIZONTAL : Gravity.NO_GRAVITY);
+        int side = Math.min(h, w / 2);
+        float scale = land ? gamepad.stretch() : 1f;
+        setFrame(land ? side : FrameLayout.LayoutParams.MATCH_PARENT, land ? Gravity.CENTER_HORIZONTAL : Gravity.NO_GRAVITY);
+        frm.setScaleX(scale); // estira la imagen sin cambiar la resolución
+        int bar = land ? Math.round(side * scale) : 0;
+        if (padBarWidth != bar) {
+            padBarWidth = bar;
+            setTerminalToolbarViewLayout();
+        }
         ViewGroup.LayoutParams p = gamepad.getLayoutParams();
         int height = land ? FrameLayout.LayoutParams.MATCH_PARENT : ime;
         if (p.height != height) {
@@ -1054,6 +1097,8 @@ public class MainActivity extends AppCompatActivity {
         root.removeView(gamepad);
         gamepad = null;
         setFrame(FrameLayout.LayoutParams.MATCH_PARENT, Gravity.NO_GRAVITY);
+        frm.setScaleX(1f);
+        padBarWidth = 0;
         imeHeight = 0;
         setTerminalToolbarViewLayout();
         getLorieView().keyboardBlocked = false;
@@ -1074,7 +1119,7 @@ public class MainActivity extends AppCompatActivity {
         if (lastTermuxStart > 1 && SystemClock.uptimeMillis() - lastTermuxStart < 15000)
             return;
         lastTermuxStart = SystemClock.uptimeMillis();
-        String script = "export DISPLAY=:0; "
+        String script = "exec >$HOME/app-start.log 2>&1; date; export DISPLAY=:0; "
                 + "pgrep -f '[t]ermux-x11 :0|[c]om.termux.x11.Loader' >/dev/null || { termux-x11 :0 & sleep 3; }; "
                 + "pgrep -f '[x]fce4-session' >/dev/null || startxfce4; wait";
         Intent i = new Intent("com.termux.RUN_COMMAND");

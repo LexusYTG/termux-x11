@@ -5,7 +5,7 @@ set -euo pipefail
 cd "$(dirname "$0")"
 
 ABI="${ABI:-arm64-v8a}"
-APK=lorie-app/build/outputs/apk/default/debug/termux-x11-default-debug.apk
+APK=lorie-app/build/outputs/apk/default/release/termux-x11-default-release.apk
 
 for c in git cmake ninja gradle adb; do
     command -v "$c" >/dev/null || { echo "Falta: $c"; exit 1; }
@@ -22,7 +22,7 @@ grep -qs '^cmake.dir=' local.properties || echo "cmake.dir=$PREFIX" >> local.pro
 sed -i '/ndk\.abiFilters/d' lorie/build.gradle
 sed -i "/externalNativeBuild\.cmake\.arguments/a\\        ndk.abiFilters \"$ABI\"" lorie/build.gradle
 
-gradle :lorie-app:assembleDefaultDebug
+gradle :lorie-app:assembleDefaultRelease
 
 if adb get-state >/dev/null 2>&1; then
     adb install -r "$APK"
